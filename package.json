@@ -1,0 +1,56 @@
+{
+  "name": "governance-review-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Internal evidence-led governance consulting platform.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.20.0",
+    "npm": ">=10.8.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @grs/config && npm run build --workspace @grs/logger && npm run build --workspace @grs/types && npm run build --workspace @grs/shared && npm run build --workspace @grs/ui && npm run build --workspace @grs/database && npm run build --workspace @grs/api && npm run build --workspace @grs/web",
+    "dev": "npm run dev --workspace @grs/web",
+    "dev:api": "npm run dev --workspace @grs/api",
+    "dev:web": "npm run dev --workspace @grs/web",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspace @grs/config && npm run typecheck --workspace @grs/logger && npm run typecheck --workspace @grs/types && npm run typecheck --workspace @grs/shared && npm run typecheck --workspace @grs/ui && npm run build --workspace @grs/config && npm run build --workspace @grs/logger && npm run build --workspace @grs/types && npm run build --workspace @grs/shared && npm run build --workspace @grs/ui && npm run typecheck --workspace @grs/database && npm run typecheck --workspace @grs/api && npm run typecheck --workspace @grs/web",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:generate": "prisma generate --schema packages/database/prisma/schema.prisma",
+    "db:validate": "prisma validate --schema packages/database/prisma/schema.prisma",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,cjs,mjs,ts,tsx}": [
+      "eslint --max-warnings=0",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,css}": "prettier --write"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^20.19.14",
+    "@types/react": "^19.1.16",
+    "@types/react-dom": "^19.1.9",
+    "@typescript-eslint/eslint-plugin": "^8.39.1",
+    "@typescript-eslint/parser": "^8.39.1",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "15.5.20",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-vitest": "^0.5.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.6",
+    "prettier": "^3.6.2",
+    "prisma": "6.19.3",
+    "typescript": "^5.9.2",
+    "vitest": "^4.1.10"
+  }
+}

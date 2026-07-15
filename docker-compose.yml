@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:16.10-alpine
+    environment:
+      POSTGRES_DB: grs
+      POSTGRES_USER: grs
+      POSTGRES_PASSWORD: grs_local_password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grs -d grs"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://grs:grs_local_password@postgres:5432/grs?schema=public
+      REDIS_URL: redis://redis:6379
+      API_HOST: 0.0.0.0
+      API_PORT: 4000
+      CORS_ORIGIN: http://localhost:3000
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+      BETTER_AUTH_URL: http://localhost:4000
+      BETTER_AUTH_SECRET: change-this-local-development-secret-before-enabling-auth
+      LOCAL_STORAGE_PATH: /workspace/.local/storage
+    ports:
+      - "4000:4000"
+    volumes:
+      - api-storage:/workspace/.local/storage
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    depends_on:
+      - api
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+    ports:
+      - "3000:3000"
+
+volumes:
+  api-storage:
+  postgres-data:
+  redis-data:

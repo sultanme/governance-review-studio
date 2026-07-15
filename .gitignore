@@ -1,0 +1,41 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.cache/
+.turbo/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Local tooling and operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Runtime artifacts and sensitive business data
+logs/
+*.log
+uploads/
+exports/
+generated-reports/
+client-data/
+knowledge/private/
+reports/generated/
+
+# Local database and test artifacts
+*.sqlite
+*.sqlite-journal
+playwright-report/
+test-results/
+.local/
